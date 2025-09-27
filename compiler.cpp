@@ -50,8 +50,14 @@ bool P(vector<string> i){
     if(i[pos] == "print"){
         pos++;
         if(i[pos].size() == 1 && islower(i[pos][0])){
+            string var = i[pos];
             pos++;
-            code.push_back("cout << "+id+";");
+            code.push_back("cout << "+var+" <<endl;");
+            return true;
+        }else if(i[pos].size() == 1 && isdigit(i[pos][0])){
+            string var = i[pos];
+            pos++;
+            code.push_back("cout << "+var+" <<endl;");
             return true;
         }
     }
@@ -65,10 +71,35 @@ bool A(vector<string> i){
         if(i[pos] == "="){
             pos++;
             if(i[pos].size() == 1 && isdigit(i[pos][0])){
-                num = i[pos];
+                string firstNum = i[pos];
                 pos++;
-                code.push_back("int "+id+" = "+num+";");
-                return true;
+                if(i[pos] == "+"){
+                    pos++;
+                    if(i[pos].size() == 1 && isdigit(i[pos][0])){
+                        string secondNum = i[pos];
+                        pos++;
+                        code.push_back("int "+id+" = "+firstNum+" + "+secondNum+";");
+                        return true;
+                    }
+                }else{
+                    code.push_back("int "+id+" = "+firstNum+";");
+                    return true;
+                }
+            }else if(i[pos].size() == 1 && islower(i[pos][0])){
+                string firstNum = i[pos];
+                pos++;
+                if(i[pos] == "+"){
+                    pos++;
+                    if(i[pos].size() == 1 && islower(i[pos][0])){
+                        string secondNum = i[pos];
+                        pos++;
+                        code.push_back("int "+id+" = "+firstNum+" + "+secondNum+";");
+                        return true;
+                    }
+                }else{
+                    code.push_back("int "+id+" = "+firstNum+";");
+                    return true;
+                }
             }
         }
     }else{
