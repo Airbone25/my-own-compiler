@@ -15,6 +15,7 @@ vector<string> code;
 bool S(vector<string> i);
 bool D(vector<string> i);
 bool P(vector<string> i);
+bool O(char op);
 
 bool parser(vector<string> i){
     while(pos < i.size()){
@@ -59,6 +60,11 @@ bool P(vector<string> i){
             pos++;
             code.push_back("cout << "+var+" <<endl;");
             return true;
+        }else if(i[pos].size() >= 2 && i[pos][0] == '"' && i[pos].back() == '"'){
+            string literal = i[pos];
+            pos++;
+            code.push_back("cout<< "+literal+"<<endl;");
+            return true;
         }
     }
     return false;
@@ -73,12 +79,13 @@ bool A(vector<string> i){
             if(i[pos].size() == 1 && isdigit(i[pos][0])){
                 string firstNum = i[pos];
                 pos++;
-                if(i[pos] == "+"){
+                if(i[pos].size() == 1 && O(i[pos][0])){
+                    char op = i[pos][0]; 
                     pos++;
                     if(i[pos].size() == 1 && isdigit(i[pos][0])){
                         string secondNum = i[pos];
                         pos++;
-                        code.push_back("int "+id+" = "+firstNum+" + "+secondNum+";");
+                        code.push_back("int "+id+" = "+firstNum+" "+op+" "+secondNum+";");
                         return true;
                     }
                 }else{
@@ -88,12 +95,13 @@ bool A(vector<string> i){
             }else if(i[pos].size() == 1 && islower(i[pos][0])){
                 string firstNum = i[pos];
                 pos++;
-                if(i[pos] == "+"){
+                if(i[pos].size() == 1 && O(i[pos][0])){
+                    char op = i[pos][0];
                     pos++;
                     if(i[pos].size() == 1 && islower(i[pos][0])){
                         string secondNum = i[pos];
                         pos++;
-                        code.push_back("int "+id+" = "+firstNum+" + "+secondNum+";");
+                        code.push_back("int "+id+" = "+firstNum+" "+op+" "+secondNum+";");
                         return true;
                     }
                 }else{
@@ -104,6 +112,13 @@ bool A(vector<string> i){
         }
     }else{
         return false;
+    }
+    return false;
+}
+
+bool O(char op){
+    if(op == '+' || op == '-' || op == '*' || op == '/' || op == '%'){
+        return true;
     }
     return false;
 }
